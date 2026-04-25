@@ -6,6 +6,7 @@
 class Game {
     constructor() {
         this.isGameRunning = false;
+        this.isStartButtonShown = false;
         this.score = 0;
         this.lastShotTime = 0;
         this.lastFrameTime = 0;
@@ -59,13 +60,11 @@ class Game {
      * @param {Object} results - MediaPipe 识别结果
      */
     onGestureResults(results) {
-        // 首次加载完成，显示开始按钮
-        const loadingScreen = document.getElementById('loading_screen');
-        const startBtn = document.getElementById('start_btn');
-        
-        if (loadingScreen && loadingScreen.style.display !== 'none' &&
-            startBtn && startBtn.style.display !== 'block') {
+        // 首次收到结果，显示开始按钮（表示 MediaPipe 模型已就绪）
+        if (!this.isStartButtonShown) {
+            console.log("MediaPipe is ready, showing start button");
             uiManager.showStartButton();
+            this.isStartButtonShown = true;
         }
 
         if (!this.isGameRunning) return;

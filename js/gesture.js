@@ -53,9 +53,13 @@ class GestureManager {
                 return;
             }
 
+            console.log("GestureManager: Starting camera...");
+
             const cameraUtils = new Camera(this.inputVideo, {
                 onFrame: async () => {
                     try {
+                        // 始终发送图像，确保 onResults 回调被触发
+                        // 这是为了确保 MediaPipe 模型就绪后能显示开始按钮
                         await this.hands.send({ image: this.inputVideo });
                     } catch (error) {
                         console.error("MediaPipe Error:", error);
@@ -69,11 +73,11 @@ class GestureManager {
 
             cameraUtils.start()
                 .then(() => {
-                    console.log("Camera started");
+                    console.log("GestureManager: Camera started successfully");
                     resolve();
                 })
                 .catch(err => {
-                    console.error("Camera failed", err);
+                    console.error("GestureManager: Camera failed to start", err);
                     reject(err);
                 });
         });

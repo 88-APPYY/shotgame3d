@@ -10,6 +10,7 @@ class UIManager {
         this.loadingScreen = null;
         this.loadingText = null;
         this.loadingSubtext = null;
+        this.loader = null;
         this.startBtn = null;
         this.uiLayer = null;
     }
@@ -23,8 +24,16 @@ class UIManager {
         this.loadingScreen = document.getElementById('loading_screen');
         this.loadingText = document.getElementById('loading_text');
         this.loadingSubtext = document.getElementById('loading_subtext');
+        this.loader = document.querySelector('.loader');
         this.startBtn = document.getElementById('start_btn');
         this.uiLayer = document.getElementById('ui_layer');
+
+        console.log("UIManager initialized:", {
+            loadingScreen: !!this.loadingScreen,
+            loadingText: !!this.loadingText,
+            loader: !!this.loader,
+            startBtn: !!this.startBtn
+        });
     }
 
     /**
@@ -51,15 +60,19 @@ class UIManager {
      * 显示开始按钮
      */
     showStartButton() {
+        console.log("UIManager: Showing start button");
+        
         if (this.loadingText) {
             this.loadingText.style.display = 'none';
+            console.log("  - Hide loading text");
         }
-        const loader = document.querySelector('.loader');
-        if (loader) {
-            loader.style.display = 'none';
+        if (this.loader) {
+            this.loader.style.display = 'none';
+            console.log("  - Hide loader");
         }
         if (this.startBtn) {
             this.startBtn.style.display = 'block';
+            console.log("  - Show start button");
         }
     }
 
